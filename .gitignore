@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+.pytest_cache/
+.cache/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+*.DS_Store
+._*
+*.swp
+
+# Model checkpoints, logs, media, and rollout data
+*.ckpt
+*.pth
+*.pt
+*.mp4
+MUJOCO_LOG.TXT
+*.log
+rollout/
+
+# Training outputs
+datasets/mydata/*/pretrain_runs_*
+datasets/mydata/*/rl_runs
+datasets/mydata/*/demos_*
