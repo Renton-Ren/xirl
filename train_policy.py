@@ -105,14 +105,13 @@ def evaluate(
       observation, _, done, info = env.step(action)
       # if we only care about whether it success or not, then leave the reward as _
 
-    # --- PASTE THIS BLOCK HERE ---
       if info.get("mutual_grasp", 0.0) > 0.5:
         episode_mutual_grasp = 1.0
       if info.get("success", 0.0) > 0.5:
         episode_success = 1.0
+        
     stats["mutual_grasp"].append(episode_mutual_grasp)
     stats["success"].append(episode_success)
-    # -----------------------------
 
     for k, v in info["episode"].items():
       stats[k].append(v)
