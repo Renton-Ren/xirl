@@ -193,8 +193,6 @@ def make_env(
     env = wrappers.VideoRecorder(env, save_dir=save_dir)
   if frame_stack > 1:
     env = wrappers.FrameStack(env, frame_stack)
-  if hasattr(env, 'frozen_arm0') and env.frozen_arm0:
-    env = wrappers.FrozenDOFWrapper(env)
 
   # Seed.
   # env.seed(seed)

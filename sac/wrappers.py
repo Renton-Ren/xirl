@@ -343,24 +343,6 @@ class ResetObs0Only:
   def __getattr__(self, name):
     return getattr(self.env, name)
 
-class FrozenDOFWrapper:
-  def __init__(self, env):
-        self.env = env
-
-  def step(self, action):
-        if self.env.frozen_arm0:
-            #action[0:7] = 0
-            action[6] = 1
-
-        obs, _, done, info = self.env.step(action)
-
-        reward = self.reward()
-        return obs, reward, done, info
-
-
-  def __getattr__(self, name):
-        return getattr(self.env, name)
-
 
 # ===========R3M==============
 class R3MEmbeddingWrapper(gym.ObservationWrapper):
